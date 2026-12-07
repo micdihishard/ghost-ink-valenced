@@ -2,11 +2,15 @@
 
 Rewrite a chat line on your screen without changing what anyone else sees. Ghost Ink adds **Edit locally** to the message menu. Your replacement text lasts for the current session; the original message stays untouched.
 
-## Install
+## Install by URL
 
-1. [Download local-message-edit.zip](https://github.com/micdihishard/ghost-ink-valenced/releases/download/v1.0.2/local-message-edit.zip) to your phone. Leave it zipped.
-2. Open the plugin manager in Valenced and use its local file installer to select the ZIP.
-3. Enable **Local Message Edit**.
+1. In Valenced’s plugin manager, add a plugin repository using this URL:
+
+   ```text
+   https://raw.githubusercontent.com/micdihishard/ghost-ink-valenced/main/index.json
+   ```
+
+2. Open **Ghost Ink**, install **Local Message Edit**, and enable it. No manual ZIP download needed.
 
 ## Try it
 
