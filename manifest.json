@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "dev.vez.local-message-edit",
+  "name": "Local Message Edit",
+  "description": "Edit the text shown on a chat row for this session without changing the Discord message.",
+  "author": "vez",
+  "version": "1.0.2",
+  "dependencies": {
+    "valenced.api": {"version": ">=1 <2"},
+    "discord": {"version": "*"}
+  },
+  "dist": {"script": "index.js"}
+}
