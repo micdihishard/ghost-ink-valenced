@@ -8,13 +8,26 @@
       "description": "Change a message on your screen only, for this session.",
       "author": "vez",
       "channels": {
-        "latest": "1.0.2"
+        "latest": "1.0.3"
       },
       "versions": {
         "1.0.2": {
           "url": "https://github.com/micdihishard/ghost-ink-valenced/releases/download/v1.0.2/local-message-edit.zip",
           "sha256": "35c84914981adc45ebd451795ea6814d71cc96533d25f5ecb4ed887de0eaba05",
           "size": 2521,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.3": {
+          "url": "https://github.com/micdihishard/ghost-ink-valenced/releases/download/v1.0.3/local-message-edit.zip",
+          "sha256": "ceba4385842745dc0c49430a2d7d156f6d731b8a9629b07f5b695d795f8fd32e",
+          "size": 2574,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
