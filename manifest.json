@@ -4,7 +4,7 @@
   "name": "Local Message Edit",
   "description": "Edit the text shown on a chat row for this session without changing the Discord message.",
   "author": "vez",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "dependencies": {
     "valenced.api": {"version": ">=1 <2"},
     "discord": {"version": "*"}

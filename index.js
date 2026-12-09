@@ -40,17 +40,21 @@
     let added = false;
     function visit(node) {
       if (added) return node;
-      if (Array.isArray(node)) return node.map(visit);
+      if (Array.isArray(node)) {
+        const out = node.slice();
+        for (let i = out.length - 1; i >= 0 && !added; --i) out[i] = visit(out[i]);
+        return out;
+      }
       if (!React.isValidElement(node)) return node;
       const p = node.props;
       if ((typeof p.label === 'string' && typeof p.onPress === 'function') || (typeof p.message === 'string' && typeof p.onPressRow === 'function')) {
         added = true;
         const props = typeof p.onPressRow === 'function' ? {message:'Edit locally',onPressRow:press} : {label:'Edit locally',onPress:press};
-        return h(React.Fragment,{key:node.key ?? 'vez-actions'}, h(node.type,{...props,key:'vez-edit'}),node);
+        return h(React.Fragment,{key:node.key ?? 'vez-actions'},node,h(node.type,{...props,key:'vez-edit'}));
       }
       if (node.type === D().ActionSheet) {
         added = true;
-        return React.cloneElement(node,{},h(D().ActionSheetRow.Group,{key:'vez-edit'},h(D().ActionSheetRow,{label:'Edit locally',onPress:press})),p.children);
+        return React.cloneElement(node,{},p.children,h(D().ActionSheetRow.Group,{key:'vez-edit'},h(D().ActionSheetRow,{label:'Edit locally',onPress:press})));
       }
       return p.children == null || typeof p.children === 'function' ? node : React.cloneElement(node,{},visit(p.children));
     }
